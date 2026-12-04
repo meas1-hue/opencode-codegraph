@@ -26,6 +26,7 @@ prompt admission ──▶ codegraph prompt-hook        upstream gating:
 | MCP server entry | `~/.config/opencode/opencode.json` → `mcp.servers.codegraph` | native `codegraph_codegraph_explore` tool in-session |
 | Instructions block | `~/.config/opencode/AGENTS.md` (marker-fenced) | steers subagents + shell fallback (`codegraph explore`) |
 | Hook plugin | `~/.config/opencode/plugins/codegraph-hook.ts` | **this repo** — the front-load adapter |
+| CodeGraph skill | `~/.config/opencode/skills/codegraph/SKILL.md` | catalogue entry — query craft, freshness rules, operations |
 
 ## Requirements
 
@@ -105,6 +106,12 @@ Design notes for staying alive across updates:
 - It is a flat file in `~/.config/opencode/plugins/` — the load pattern
   OpenCode discovers automatically and live-reloads on save; no config entry
   can rot.
+- The `codegraph` skill ships in this repo and installs beside your other
+  skills (the `skills.paths` directory), so the catalogue entry survives a
+  rebuild of the machine too.
+- If agent-config tooling ever regenerates `AGENTS.md`, the CodeGraph block
+  self-heals via the installer, and the machine-specific capability-stack
+  section can be re-appended from [`snippets/agents-stack.md`](snippets/agents-stack.md).
 - The wire contract is upstream's `codegraph prompt-hook` — the *same* hook
   Claude Code and Codex CLI consume, so it evolves with the upstream project.
 - Recovery from any state: re-run `install.sh`. If agent config tooling ever
