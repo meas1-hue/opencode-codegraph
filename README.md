@@ -112,6 +112,8 @@ Design notes for staying alive across updates:
 - If agent-config tooling ever regenerates `AGENTS.md`, the CodeGraph block
   self-heals via the installer, and the machine-specific capability-stack
   section can be re-appended from [`snippets/agents-stack.md`](snippets/agents-stack.md).
+  The full `AGENTS.md` it belongs to, plus the config overlay that survives ECC
+  rewrites, lives in the companion repo `meas1-hue/opencode-agent-stack` (private).
 - The wire contract is upstream's `codegraph prompt-hook` — the *same* hook
   Claude Code and Codex CLI consume, so it evolves with the upstream project.
 - Recovery from any state: re-run `install.sh`. If agent config tooling ever
