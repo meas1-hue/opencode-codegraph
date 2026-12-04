@@ -9,7 +9,9 @@ description: "Use CodeGraph before grep/read loops in any repo indexed with a .c
 
 Any repo with a `.codegraph/` directory at its root (or an ancestor of where you
 are working). If absent, use built-in tools — indexing is the user's decision;
-never run `codegraph init` unprompted.
+never run `codegraph init` unprompted. If CodeGraph cannot answer (mid-rebuild,
+timeout, a miss), fall back to built-ins, and only escalate to subagents, docs
+or memory when both fail.
 
 ## Three channels, in preference order
 

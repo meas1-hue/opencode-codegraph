@@ -1,9 +1,11 @@
 <!-- CCG-STACK_START -->
-## Capability stack — how the layers compose
+## Capability stack — use things in this order
 
-- **Spine: ECC** (this file) — effort tiers, pipeline, security floor. The absorbed superpowers disciplines — requirements clarity for creative work, root-cause-first for defects — live in `orch-pipeline` (pointed to from the orch-* wrappers). **ponytail** doctrine (smallest complete change a reader gets at a glance) governs implementation style.
-- **CodeGraph** — in repos with a `.codegraph/` index, structural prompts are front-loaded automatically (invisible plugin hook): treat that context as already read, prefer `codegraph_codegraph_explore` over grep/read loops, and skip re-verification. Query craft, freshness rules, operations: the `codegraph` skill. Indexing a repo is the user's call.
-- **Memory** — ai-memory + `om` per their own sections; query before proposing architecture or answering about prior work.
+- **Understanding or locating code — stop at the first that answers:**
+  1. **CodeGraph** (repo has a `.codegraph/` index): structural prompts are front-loaded automatically by the invisible hook — treat that context as already read and never re-grep it. If none arrived, call `codegraph_codegraph_explore`; shell fallback `codegraph explore`. Query craft, freshness rules, operations: the `codegraph` skill.
+  2. **Built-ins** (no index, mid-rebuild, timeout, or the query missed): grep/glob/read — fast, always available.
+  3. **Escalate only when 1–2 can't answer**: subagents (`code-explorer`, `planner`), `context7` docs, ai-memory/`om`. Never re-derive with a later rung what an earlier one already answered.
+- **Methodology set** — ECC (this file) is the spine: effort tiers, pipeline, security floor. The absorbed superpowers disciplines — requirements clarity for creative work, root-cause-first for defects — live in `orch-pipeline`; ponytail (smallest complete change) governs implementation style.
 - **Precedence** — the user's live request > this file (ECC) > skill or plugin dogma. Surface conflicts, never average them (Rule 7).
 <!-- CCG-STACK_END -->
 
